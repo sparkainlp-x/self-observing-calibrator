@@ -1,0 +1,26 @@
+Reference loaded: 70 frozen D* values (v0.1.0 Phase 1).
+Sweep done: 210 runs.
+
+Per-sigma var ratios SELF-fine/OBS (10-seed means):
+sigma | g=2.0 | g=4.0 | g=8.0
+0.05 | 0.958 | 0.953 | 0.953
+0.10 | 0.961 | 0.956 | 0.954
+0.15 | 0.958 | 0.954 | 0.953
+0.20 | 0.956 | 0.953 | 0.952
+0.30 | 0.958 | 0.956 | 0.956
+0.40 | 0.964 | 0.964 | 0.964
+
+Regression gate OK: gain-2.0 ratio 0.9591 == frozen v0.1.1 0.9590731201295668.
+
+Scoreboard (bars frozen in PREREG_GAIN2.md):
+H1 curve stops improving by 8.0: ratio 8.0 0.955 vs 4.0 0.956, diff -0.0007 (bar >= -0.002) -> PASS
+H2 gain 4.0 still helps: ratio 4.0 0.956 vs frozen 2.0 0.959 -> PASS
+H3 never destabilizes, g=4.0: max ratio 0.964 (bar <= 1.00) -> PASS
+H3 never destabilizes, g=8.0: max ratio 0.964 (bar <= 1.00) -> PASS
+H4 holds target, g=4.0: mean |off| 0.0002 (bar <= 0.001) -> PASS
+H4 holds target, g=8.0: mean |off| 0.0002 (bar <= 0.001) -> PASS
+H5 saturation grows: sat 2.0=0.409, 4.0=0.669, 8.0=0.827 -> PASS
+
+Score: 5/5 claims PASS (H3/H4 counted once across gains).
+Mean ratios: g=2.0: 0.959, g=4.0: 0.956, g=8.0: 0.955
+Mean |offset|: g=2.0: 0.0002, g=4.0: 0.0002, g=8.0: 0.0002

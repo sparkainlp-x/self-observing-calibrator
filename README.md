@@ -39,6 +39,16 @@ at every gain (|offset| 0.0001-0.0002), and never destabilizes anywhere (max
 ratio 0.964 at g=2.0, where it sits at the bound 41% of the time). The best
 gain tested is the highest one — gain 4.0 is the proposed next point.
 
+## Extended gain sweep (v0.1.2, measured 2026-12-08, 5/5 claims PASS)
+
+The turn is found: mean var ratios 0.959 (g=2.0), 0.956 (g=4.0), 0.955
+(g=8.0). Gain 4.0 is the operating point — gain 8.0 buys only another 0.0007.
+The loop's benefit caps at ~4.5% variance reduction: the 5% bound itself is
+the limit, not the gain. No chatter even at 83% saturation, target still held
+to 0.0002, and at the highest noise the gain does not matter at all (0.964 at
+every gain). Full curve now measured: 0.988 / 0.979 / 0.967 / 0.959 / 0.956 /
+0.955 for gains 0.25 / 0.5 / 1.0 / 2.0 / 4.0 / 8.0.
+
 ## Files
 
 - `CONCEPT.md` — the idea, its grounding, and its limits.
@@ -48,6 +58,9 @@ gain tested is the highest one — gain 4.0 is the proposed next point.
   reference targets, Phase 2 tests against them, then judges C1–C6.
 - `PREREG_GAIN.md`, `run_gain.py`, `results_gain.md` — the v0.1.1 gain sweep
   (gains 0.25/0.5/1.0/2.0, 5/5 claims PASS) with its regression gate.
+- `PREREG_GAIN2.md`, `run_gain2.py`, `results_gain2.md` — the v0.1.2
+  extended sweep (gains 2.0/4.0/8.0, 5/5 claims PASS): the turn is found,
+  gain 4.0 is the operating point, ceiling ~0.955.
 - `results_calibrator.md` — full results with the per-sigma table.
 - `results_reference.json`, `results_calibrator_data.json`,
   `results_calibrator_raw.txt` — the frozen reference and the run data.

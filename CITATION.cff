@@ -8,7 +8,7 @@ authors:
     orcid: https://orcid.org/0009-0000-9778-5374
     affiliation: Spark AI NLP
 title: "Self-Observing Calibrator"
-version: 0.1.1
+version: 0.1.2
 date-released: 2026-12-08
 license: AGPL-3.0-only
 abstract: >-
@@ -32,6 +32,10 @@ abstract: >-
   PASS): mean variance ratios 0.988/0.979/0.967/0.959, best at gain 2.0,
   which clears the v0.1.0 bar; the loop holds the target at every gain and
   never destabilizes, even at 41% saturation.
+  v0.1.2 extends the sweep (gains 2.0/4.0/8.0, 210 runs, 5/5 claims PASS)
+  and finds the turn: ratios 0.959/0.956/0.955, gain 4.0 is the operating
+  point, the benefit caps at ~4.5% — the 5% bound itself is the limit; no
+  chatter even at 83% saturation.
 keywords:
   - classical simulation
   - phase oscillators
