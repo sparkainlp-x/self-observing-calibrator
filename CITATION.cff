@@ -1,0 +1,37 @@
+# Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP)
+# SPDX-License-Identifier: AGPL-3.0-only
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Brisson
+    given-names: Jean-Francois
+    orcid: https://orcid.org/0009-0000-9778-5374
+    affiliation: Spark AI NLP
+title: "Self-Observing Calibrator"
+version: 0.1.0
+date-released: 2026-12-08
+license: AGPL-3.0-only
+abstract: >-
+  Preregistered classical toy simulation testing the idea that, once a system
+  observes its own thoughts, the calibrator step is just a protocol that
+  stabilizes them. A ring of 48 phase oscillators holds a stored pattern (the
+  thought); noise perturbs it; the observer reads its own D
+  (self-determination factor, geometric overlap with the pattern); the
+  calibrator applies one bounded scalar delta in [-0.05, +0.05] as
+  kp_eff = kp * (1 + delta), every tick, in proportion to the observed error.
+  Measured 2026-12-08 on 10 seeds x 7 noise levels, two-phase protocol
+  (OBS-ONLY reference frozen before testing): 4/6 claims PASS. The loop
+  reduces D variance by 2.1% (ratio 0.979 vs frozen bar 0.975, C1 FAIL,
+  close), holds the target with mean offset 0.0001 while blind maximum
+  correction overshoots by +0.0025 (C2/C4 PASS), is observation-driven
+  (corr 0.996, C3 PASS), never destabilizes (max ratio 0.985, C5 PASS), but a
+  coarse 3-bit observer halves the effect (ratio 0.988, C6 FAIL). Classical
+  toy only: D is a geometric overlap measure, not consciousness or experience;
+  no claim about real minds, brains, or living organisms.
+keywords:
+  - classical simulation
+  - phase oscillators
+  - self-observation
+  - calibration
+  - preregistration
+repository-code: https://github.com/sparkainlp-x/self-observing-calibrator
