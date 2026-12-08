@@ -8,7 +8,7 @@ authors:
     orcid: https://orcid.org/0009-0000-9778-5374
     affiliation: Spark AI NLP
 title: "Self-Observing Calibrator"
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-08
 license: AGPL-3.0-only
 abstract: >-
@@ -28,6 +28,10 @@ abstract: >-
   coarse 3-bit observer halves the effect (ratio 0.988, C6 FAIL). Classical
   toy only: D is a geometric overlap measure, not consciousness or experience;
   no claim about real minds, brains, or living organisms.
+  v0.1.1 adds a gain sweep (gains 0.25/0.5/1.0/2.0, 280 runs, 5/5 claims
+  PASS): mean variance ratios 0.988/0.979/0.967/0.959, best at gain 2.0,
+  which clears the v0.1.0 bar; the loop holds the target at every gain and
+  never destabilizes, even at 41% saturation.
 keywords:
   - classical simulation
   - phase oscillators

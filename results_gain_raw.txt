@@ -1,0 +1,28 @@
+Reference loaded: 70 frozen D* values (v0.1.0 Phase 1).
+Sweep done: 280 runs.
+
+Per-sigma var ratios SELF-fine/OBS (10-seed means):
+sigma | g=0.25 | g=0.5 | g=1.0 | g=2.0
+0.05 | 0.993 | 0.985 | 0.972 | 0.958
+0.10 | 0.993 | 0.985 | 0.972 | 0.961
+0.15 | 0.991 | 0.982 | 0.968 | 0.958
+0.20 | 0.989 | 0.978 | 0.964 | 0.956
+0.30 | 0.984 | 0.972 | 0.962 | 0.958
+0.40 | 0.981 | 0.971 | 0.966 | 0.964
+
+Regression gate OK: gain-0.5 ratio 0.9789 == frozen v0.1.0 0.978867043421522.
+
+Scoreboard (bars frozen in PREREG_GAIN.md):
+G1 some gain clears the bar: best mean ratio = 0.959 (gain 2.0) (bar <= 0.975) -> PASS
+G2 doubling helps: ratio g=1.0 0.967 vs g=0.5 0.979 -> PASS
+G3 never destabilizes, g=0.25: max ratio 0.993 (bar <= 1.00) -> PASS
+G3 never destabilizes, g=1.0: max ratio 0.972 (bar <= 1.00) -> PASS
+G3 never destabilizes, g=2.0: max ratio 0.964 (bar <= 1.00) -> PASS
+G4 holds target, g=0.25: mean |off| 0.0001 (bar <= 0.001) -> PASS
+G4 holds target, g=1.0: mean |off| 0.0002 (bar <= 0.001) -> PASS
+G4 holds target, g=2.0: mean |off| 0.0002 (bar <= 0.001) -> PASS
+G5 saturation grows with gain: sat 0.25=0.002, 1.0=0.149, 2.0=0.409 -> PASS
+
+Score: 5/5 claims PASS (G3/G4 counted once across gains).
+Mean ratios: g=0.25: 0.988, g=0.5: 0.979, g=1.0: 0.967, g=2.0: 0.959
+Mean |offset|: g=0.25: 0.0001, g=0.5: 0.0001, g=1.0: 0.0002, g=2.0: 0.0002

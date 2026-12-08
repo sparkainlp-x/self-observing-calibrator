@@ -30,6 +30,15 @@ Reading: the calibrator step *is* a protocol that stabilizes thoughts — by a
 little, and precisely. It holds the thought at its achievable clarity instead
 of inflating it, and only as well as the observer can resolve the error.
 
+## Gain sweep (v0.1.1, measured 2026-12-08, 5/5 claims PASS)
+
+Higher gain captures more of the 5% authority, with no chatter and no
+distortion: mean var ratios 0.988 (g=0.25), 0.979 (g=0.5), 0.967 (g=1.0),
+0.959 (g=2.0). The loop clears the v0.1.0 bar at gain 2.0, holds the target
+at every gain (|offset| 0.0001-0.0002), and never destabilizes anywhere (max
+ratio 0.964 at g=2.0, where it sits at the bound 41% of the time). The best
+gain tested is the highest one — gain 4.0 is the proposed next point.
+
 ## Files
 
 - `CONCEPT.md` — the idea, its grounding, and its limits.
@@ -37,6 +46,8 @@ of inflating it, and only as well as the observer can resolve the error.
 - `calibrator.py` — the toy (stdlib only). `tests_calibrator.py` — 8/8 pass.
 - `run_calibrator.py` — two-phase runner: Phase 1 freezes the OBS-ONLY
   reference targets, Phase 2 tests against them, then judges C1–C6.
+- `PREREG_GAIN.md`, `run_gain.py`, `results_gain.md` — the v0.1.1 gain sweep
+  (gains 0.25/0.5/1.0/2.0, 5/5 claims PASS) with its regression gate.
 - `results_calibrator.md` — full results with the per-sigma table.
 - `results_reference.json`, `results_calibrator_data.json`,
   `results_calibrator_raw.txt` — the frozen reference and the run data.
