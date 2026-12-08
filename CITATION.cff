@@ -8,7 +8,7 @@ authors:
     orcid: https://orcid.org/0009-0000-9778-5374
     affiliation: Spark AI NLP
 title: "Self-Observing Calibrator"
-version: 0.1.2
+version: 0.2.0
 date-released: 2026-12-08
 license: AGPL-3.0-only
 abstract: >-
@@ -36,6 +36,12 @@ abstract: >-
   and finds the turn: ratios 0.959/0.956/0.955, gain 4.0 is the operating
   point, the benefit caps at ~4.5% — the 5% bound itself is the limit; no
   chatter even at 83% saturation.
+  v0.2.0 adds the coupling lever (210 runs, 5/6 claims PASS): the same delta
+  on anchor and coupling stabilizes by 8.4% (ratio 0.916) vs 4.4% for either
+  lever alone (0.956/0.958) — superadditive; the anchor corrects drift, the
+  coupling fights noise, helping most where noise is worst; one claim FAILS
+  (the prereg predicted the coupling helps most at low noise — it does the
+  opposite) and the record keeps it failed.
 keywords:
   - classical simulation
   - phase oscillators

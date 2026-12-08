@@ -79,6 +79,29 @@ def test_coarse_differs_from_fine():
     print("coarse differs from fine OK")
 
 
+def test_lever_coupling_gain_zero_reproduces_obs():
+    """SELF with gain 0 and lever='coupling' applies delta = 0, so it must
+    reproduce OBS bit-for-bit, like the anchor lever."""
+    for sigma in (0.10, 0.30):
+        a = run(21, sigma, "SELF", d_star=0.9, gain=0.0, lever="coupling")
+        b = run(21, sigma, "OBS")
+        assert a["d_series"] == b["d_series"], sigma
+        assert all(x == 0.0 for x in a["deltas"])
+    print("lever coupling gain-zero reproduces OBS OK")
+
+
+def test_lever_both_deterministic_and_distinct():
+    """BOTH lever is deterministic, and it must change the trajectory vs
+    anchor-only (the coupling actually moves), given the same seed/sigma."""
+    a = run(7, 0.30, "SELF", d_star=0.86, gain=4.0, lever="both")
+    b = run(7, 0.30, "SELF", d_star=0.86, gain=4.0, lever="both")
+    assert a["d_series"] == b["d_series"]
+    assert a["deltas"] == b["deltas"]
+    c = run(7, 0.30, "SELF", d_star=0.86, gain=4.0, lever="anchor")
+    assert a["d_series"] != c["d_series"]
+    print("lever both deterministic and distinct OK")
+
+
 if __name__ == "__main__":
     test_determinism()
     test_gain_zero_reproduces_obs()
@@ -88,4 +111,6 @@ if __name__ == "__main__":
     test_noiseless_settles()
     test_quantize_levels()
     test_coarse_differs_from_fine()
-    print("8/8 tests pass")
+    test_lever_coupling_gain_zero_reproduces_obs()
+    test_lever_both_deterministic_and_distinct()
+    print("10/10 tests pass")

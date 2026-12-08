@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP)
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Self-observing calibrator toy, v0.1.0.
+"""Self-observing calibrator toy, v0.2.0.
 
 A ring of N phase oscillators holds a stored pattern (the "thought").
 D(t) is the geometric overlap of the phases with the pattern. Noise perturbs
@@ -15,6 +15,9 @@ Modes:
 Observers:
   fine   - D_obs = D + N(0, 0.02).
   coarse - D_obs = D quantized to 3-bit steps of 0.125, no added noise.
+
+Levers (v0.2.0): delta drives the anchor (kp) by default. It can also drive
+the neighbour coupling (kappa), or both with the same delta value.
 
 Classical toy only. D is a geometric overlap measure, not consciousness.
 Stdlib only. Deterministic per seed.
@@ -40,13 +43,16 @@ def quantize(x):
     return max(0.0, min(1.0, q))
 
 
-def run(seed, sigma, mode, d_star=None, observer="fine", gain=GAIN):
+def run(seed, sigma, mode, d_star=None, observer="fine", gain=GAIN,
+        lever="anchor"):
     """One run. Returns mean/var/MAD of D over the measure window, the delta
     series, and (SELF only) the delta-vs-error correlation.
 
     The dynamics RNG stream is identical across modes for the same seed, so
     OBS / SELF / CAL comparisons are paired: same detuning, same init, same
     noise kicks. The observer RNG is a separate stream.
+    lever: "anchor" (delta drives kp only, the v0.1.x behaviour),
+    "coupling" (delta drives kappa only), "both" (same delta on kp and kappa).
     """
     rng = random.Random(seed * 1000 + 7)
     obs_rng = random.Random(seed * 1000 + 99)
@@ -71,7 +77,9 @@ def run(seed, sigma, mode, d_star=None, observer="fine", gain=GAIN):
         else:  # OBS
             d_obs = d
             delta = 0.0
-        kp_eff = KP * (1.0 + delta)
+        kp_eff = KP * (1.0 + delta) if lever in ("anchor", "both") else KP
+        kappa_eff = (KAPPA * (1.0 + delta)
+                     if lever in ("coupling", "both") else KAPPA)
         if t >= TRANSIENT:
             d_series.append(d)
             deltas.append(delta)
@@ -79,7 +87,7 @@ def run(seed, sigma, mode, d_star=None, observer="fine", gain=GAIN):
             obs_series.append(d_obs)
         for i in range(N):
             drift = (det[i]
-                     + KAPPA * (math.sin(th[(i - 1) % N] - th[i])
+                     + kappa_eff * (math.sin(th[(i - 1) % N] - th[i])
                                 + math.sin(th[(i + 1) % N] - th[i]))
                      + kp_eff * math.sin(psi[i] - th[i]))
             th[i] += DT * drift + sigma * math.sqrt(DT) * rng.gauss(0.0, 1.0)

@@ -49,6 +49,17 @@ to 0.0002, and at the highest noise the gain does not matter at all (0.964 at
 every gain). Full curve now measured: 0.988 / 0.979 / 0.967 / 0.959 / 0.956 /
 0.955 for gains 0.25 / 0.5 / 1.0 / 2.0 / 4.0 / 8.0.
 
+## Coupling lever (v0.2.0, measured 2026-12-08, 5/6 claims PASS)
+
+The ceiling was a one-lever limit. The same delta on anchor **and** coupling
+stabilizes by 8.4% (ratio 0.916) against 4.4% for either lever alone (0.956 /
+0.958) — superadditive. The levers split the job: the anchor corrects drift
+(flat across noise), the coupling fights noise (helps most where noise is
+worst, crossing the anchor at sigma 0.30). The one FAIL is the finding: the
+coupling lever helps most at high noise, not low — the prereg's prediction
+was wrong and the record keeps it wrong. Target still held to 0.0003, never
+destabilizes anywhere.
+
 ## Files
 
 - `CONCEPT.md` — the idea, its grounding, and its limits.
@@ -61,6 +72,9 @@ every gain). Full curve now measured: 0.988 / 0.979 / 0.967 / 0.959 / 0.956 /
 - `PREREG_GAIN2.md`, `run_gain2.py`, `results_gain2.md` — the v0.1.2
   extended sweep (gains 2.0/4.0/8.0, 5/5 claims PASS): the turn is found,
   gain 4.0 is the operating point, ceiling ~0.955.
+- `PREREG_LEVER.md`, `run_lever.py`, `results_lever.md` — the v0.2.0
+  coupling lever (levers anchor/coupling/both at gain 4.0, 5/6 claims PASS):
+  BOTH breaks the ceiling (0.916), levers split drift vs noise.
 - `results_calibrator.md` — full results with the per-sigma table.
 - `results_reference.json`, `results_calibrator_data.json`,
   `results_calibrator_raw.txt` — the frozen reference and the run data.

@@ -1,0 +1,26 @@
+Reference loaded: 70 frozen D* values (v0.1.0 Phase 1).
+Lever run done: 210 runs.
+
+Per-sigma var ratios SELF-fine/OBS (10-seed means):
+sigma | anchor | coupling | both
+0.05 | 0.953 | 0.975 | 0.930
+0.10 | 0.956 | 0.971 | 0.928
+0.15 | 0.954 | 0.962 | 0.918
+0.20 | 0.953 | 0.954 | 0.910
+0.30 | 0.956 | 0.945 | 0.903
+0.40 | 0.964 | 0.940 | 0.905
+
+Regression gate OK: anchor ratio 0.9559 == frozen v0.1.2 0.9558675706021177.
+
+Scoreboard (bars frozen in PREREG_LEVER.md):
+L1 BOTH beats ANCHOR: 0.916 vs 0.956, diff -0.0400 (bar <= -0.002) -> PASS
+L2 BOTH clears 0.950: 0.916 -> PASS
+L3 anchor is essential: coupling 0.958 vs anchor 0.956, diff +0.0019 (bar >= -0.002) -> PASS
+L4 BOTH never destabilizes: max ratio 0.930 (bar <= 1.00) -> PASS
+L5 BOTH holds target: mean |off| 0.0003 (bar <= 0.001) -> PASS
+L6 helps most at low sigma: gap 0.05 -0.0228 vs gap 0.40 -0.0586 -> FAIL
+
+Score: 5/6 claims PASS.
+Mean ratios: anchor: 0.956, coupling: 0.958, both: 0.916
+Mean |offset|: anchor: 0.0002, coupling: 0.0001, both: 0.0003
+Saturation: anchor: 0.669, coupling: 0.668, both: 0.665
