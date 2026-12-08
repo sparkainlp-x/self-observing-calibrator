@@ -38,7 +38,9 @@ every lever, so saturation is the same by construction).
 - **L3 — PASS, narrowly.** COUPLING 0.958 vs ANCHOR 0.956, diff +0.0019
   (bar >= -0.002). Coupling alone does not beat anchor — but only just.
   Note the near-equality: each lever alone gives ~4.4% reduction, while
-  together they give 8.4%. The levers are complementary, not redundant.
+  together they give 8.4%. The levers are complementary, not redundant —
+  and the combination is multiplicative, not superadditive: 0.956 x 0.958
+  = 0.9158, against 0.9159 measured (see Reading).
 - **L4 — PASS.** BOTH max ratio 0.930 (bar <= 1.00). No destabilization
   anywhere.
 - **L5 — PASS.** BOTH mean |offset| 0.0003 (bar <= 0.001). The target is
@@ -61,10 +63,15 @@ legible from the per-sigma shapes:
   sigma (0.975 -> 0.940), crossing the anchor at sigma 0.30. Where noise
   tears the ring apart, tightening the ring helps most; where the ring is
   already coherent (low sigma), tightening adds little — it is already tight.
-- **Together they are superadditive.** 4.4% + 4.4% = 8.4%, not 4.4%. The
-  anchor holds the pattern while the coupling holds the ring together
-  against noise, and each makes the other's job easier: a tighter ring
-  drifts less, a well-anchored ring stays coherent longer.
+- **Together they are independent, not superadditive.** (Correction,
+  2026-12-08: the first version of this file called the combination
+  superadditive. That is wrong: 4.4% + 4.4% would be 8.8%, and the measured
+  8.4% is below that. The correct statement is multiplicative: the combined
+  ratio 0.9159 equals the product of the individual ratios, 0.956 x 0.958
+  = 0.9158, to within ±0.001 at every sigma. Each lever removes its own
+  component of the variance — drift for the anchor, spread for the coupling
+  — and the components are independent.) The anchor holds the pattern while
+  the coupling holds the ring together against noise.
 
 The L6 failure corrects the prereg's reasoning in the open: the coupling
 lever does not help most where the ring is coherent — it helps most where

@@ -38,10 +38,12 @@ abstract: >-
   chatter even at 83% saturation.
   v0.2.0 adds the coupling lever (210 runs, 5/6 claims PASS): the same delta
   on anchor and coupling stabilizes by 8.4% (ratio 0.916) vs 4.4% for either
-  lever alone (0.956/0.958) — superadditive; the anchor corrects drift, the
-  coupling fights noise, helping most where noise is worst; one claim FAILS
-  (the prereg predicted the coupling helps most at low noise — it does the
-  opposite) and the record keeps it failed.
+  lever alone (0.956/0.958) — the combined ratio equals the product of the
+  individual ratios (0.956 x 0.958 = 0.9158), two levers on independent
+  variance components; the anchor corrects drift, the coupling fights noise,
+  helping most where noise is worst; one claim FAILS (the prereg predicted
+  the coupling helps most at low noise — it does the opposite) and the
+  record keeps it failed.
 keywords:
   - classical simulation
   - phase oscillators

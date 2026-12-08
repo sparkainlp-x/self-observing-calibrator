@@ -53,12 +53,14 @@ every gain). Full curve now measured: 0.988 / 0.979 / 0.967 / 0.959 / 0.956 /
 
 The ceiling was a one-lever limit. The same delta on anchor **and** coupling
 stabilizes by 8.4% (ratio 0.916) against 4.4% for either lever alone (0.956 /
-0.958) — superadditive. The levers split the job: the anchor corrects drift
-(flat across noise), the coupling fights noise (helps most where noise is
-worst, crossing the anchor at sigma 0.30). The one FAIL is the finding: the
-coupling lever helps most at high noise, not low — the prereg's prediction
-was wrong and the record keeps it wrong. Target still held to 0.0003, never
-destabilizes anywhere.
+0.958) — the combined ratio equals the product of the individual ratios
+(0.956 × 0.958 = 0.9158 ≈ 0.9159), the signature of two levers acting on
+independent variance components. The levers split the job: the anchor
+corrects drift (flat across noise), the coupling fights noise (helps most
+where noise is worst, crossing the anchor at sigma 0.30). The one FAIL is
+the finding: the coupling lever helps most at high noise, not low — the
+prereg's prediction was wrong and the record keeps it wrong. Target still
+held to 0.0003, never destabilizes anywhere.
 
 ## Files
 
